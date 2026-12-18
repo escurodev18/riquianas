@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenho interesse | RIQUIANAS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="interest">
+    <header class="cabecalho"><a class="brand" href="index.html"><span
+                class="sun">☀</span><span>RIQUIANAS<small>IMOBILIÁRIA</small></span></a>
+        <nav class="main-nav"><a href="index.html">Início</a><a href="comprar.html">Comprar</a><a
+                href="alugar.html">Alugar</a></nav>
+    </header>
+    <main class="form-page">
+        <form class="interest-form" id="interestForm"><a class="back-link" href="javascript:history.back()">← Voltar</a>
+            <h1>Tenho interesse</h1>
+            <p class="form-lead">Preencha o formulário abaixo. Nossa equipe entrará em contato com você.</p>
+            <div class="selected-property" id="selectedProperty">Imóvel selecionado: carregando...</div>
+            <label>Nome completo <b>*</b><input name="name" required autocomplete="name"></label><label>Telefone /
+                WhatsApp <b>*</b><input name="phone" required type="tel" autocomplete="tel"
+                    placeholder="(00) 00000-0000"></label><label>E-mail<input name="email" type="email"
+                    autocomplete="email"></label><label>Mensagem<textarea name="message" rows="4"
+                    placeholder="Conte-nos um pouco mais sobre seu interesse..."></textarea></label><button
+                class="btn btn-dark full" type="submit">Enviar meu interesse</button>
+            <p class="form-note">Ao enviar, seus dados serão registrados neste protótipo e você poderá iniciar contato
+                pelo WhatsApp e e-mail.</p>
+        </form>
+    </main>
+    <footer><span>© <span class="year"></span> RIQUIANAS Imobiliária.</span><a href="index.html">Voltar ao início</a>
+    </footer>
+    <script src="app.js"></script>
+</body>
+
+</html>

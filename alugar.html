@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alugar | RIQUIANAS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="rent">
+    <header class="cabecalho">
+        <a class="brand" href="index.html">
+            <img src="logo.png" alt="" width="150px">
+        </a>
+        <button class="menu-toggle"
+            onclick="toggleMenu()">☰</button>
+        <nav class="main-nav" id="mainNav"><a href="index.html">Início</a><a href="comprar.html">Comprar</a><a
+                class="active" href="alugar.html">Alugar</a><a class="nav-contact" href="index.html#contato">Fale
+                conosco</a></nav>
+    </header>
+    <main class="listing-page">
+        <div class="page-heading"><span class="eyebrow dark">ENCONTRE SEU NOVO LAR</span>
+            <h1>Imóveis para <em>alugar</em></h1>
+            <p>Encontre o imóvel ideal para locação.</p>
+        </div>
+        <div class="listing-tools"><span id="countLabel"></span><input id="propertySearch" type="search"
+                placeholder="Buscar por cidade, bairro ou imóvel..." oninput="filterProperties()"></div>
+        <div class="property-grid" id="propertyGrid"></div>
+    </main>
+    <footer>
+        <span>© <span class="year"></span> RIQUIANAS Imobiliária.</span> 
+    </footer>
+    <script src="app.js"></script>
+</body>
+
+</html>

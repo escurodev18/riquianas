@@ -1,0 +1,69 @@
+<!DOCTYPE html5>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RIQUIANAS | Imobiliária</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <header class="cabecalho">
+    <!--Logo linkada sempre levando ao inicio (index.html)-->
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="" width="150px">
+    </a>
+    <!--Botão que aparece apoós a tela ficar menor ou igual a 760px de largura, ele esconderá o menu, que aparecerá após o clique-->
+    <button class="menu-toggle" aria-label="Abrir menu" onclick="toggleMenu()">☰</button>
+    <!--Menu superior-->
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Início</a>
+      <a href="comprar.html">Comprar</a>
+      <a href="alugar.html">Alugar</a>
+      <a href="#sobre">Sobre nós</a>
+      <a class="nav-contact" href="#contato">Fale conosco</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-label="Destaques de imóveis">
+      <div class="hero-slides" id="heroSlides"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <span class="eyebrow">VENDA &amp; ALUGUEL</span>
+        <h1>Procurando seu novo lar?<br><em>Venha com a RIQUIANAS.</em></h1>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="comprar.html">Ver imóveis à venda</a>
+          <a class="btn btn-outline-light" href="alugar.html">Ver opções para alugar</a>
+        </div>
+      </div>
+      <div class="slide-dots" id="slideDots"></div>
+    </section>
+    <section class="intro section-wrap" id="sobre">
+      <span class="eyebrow dark">RIQUIANAS IMOBILIÁRIA</span>
+      <h2>A melhor opção<br><em>para você encontrar sua moradia.</em></h2>
+      <p>Conheça nossas opções de compra e locação</p>
+    </section>
+    <section class="feature-grid section-wrap">
+      <a class="feature-card" href="comprar.html">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85" alt="Casa contemporânea">
+        <span></span>
+        <h3>Imóveis à venda</h3><b>Explorar imóveis ↗</b>
+      </a>
+      <a class="feature-card" href="alugar.html">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" alt="Sala de estar elegante">
+        <span></span>
+        <h3>Imóveis para alugar</h3><b>Explorar opções ↗</b>
+      </a>
+    </section>
+    <section class="contact-strip" id="contato">
+      <div>
+        <span class="eyebrow">VAMOS CONVERSAR?</span>
+        <h2>Entre em contato conosco.</h2>
+      </div>
+      <a class="btn btn-dark" href="mailto:contato@riquianas.com.br">Entre em contato ↗</a>
+    </section>
+  </main>
+  <footer class="rodape">
+      <span>©<span id="year"></span> RIQUIANAS Imobiliária. Protótipo demonstrativo.</span>
+    </footer>
+  <script src="app.js"></script>
+</body></html>

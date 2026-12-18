@@ -1,0 +1,96 @@
+<!DOCTYPE html5>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel administrativo | RIQUIANAS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin">
+    <div id="adminLogin" class="login-screen">
+        <form class="login-card" id="loginForm">
+            <a class="brand" href="index.html"> </a>
+            <h1>Acesso administrativo</h1>
+            <p>Entre para gerenciar imóveis e interessados.</p>
+            <label>Usuário<input name="user" required value="admin"></label>
+            <label>Senha<input name="password" required type="password" placeholder="Digite sua senha"></label>
+            <button class="btn btn-dark full">Entrar</button>
+            <small>Protótipo: usuário <b>admin</b> e senha<b>12345678</b>.</small>
+            <a href="index.html" class="back-link">← Voltar ao site</a>
+        </form>
+    </div>
+    <div id="adminPanel" class="admin-shell hidden">
+        <aside class="admin-sidebar">
+            <a class="brand" href="index.html">
+                <span class="sun">☀</span><span>RIQUIANAS<small>ADMINISTRAÇÃO</small></span></a>
+            <p class="side-caption">PAINEL</p><button class="side-link selected" data-tab="properties"
+                onclick="showAdminTab('properties')">▦ &nbsp; Imóveis</button><button class="side-link"
+                data-tab="interests" onclick="showAdminTab('interests')">♡ &nbsp; Interessados <span
+                    id="interestBadge"></span></button><button class="side-link" data-tab="settings"
+                onclick="showAdminTab('settings')">⚙ &nbsp; Configurações</button><a class="side-link"
+                href="index.html">↗ &nbsp; Ver site</a><button class="side-link logout"
+                onclick="logoutAdmin()">Sair</button>
+        </aside>
+        <main class="admin-main">
+            <div class="admin-top">
+                <div><span class="eyebrow dark">RIQUIANAS IMOBILIÁRIA</span>
+                    <h1 id="adminTitle">Gerenciar imóveis</h1>
+                </div><span class="admin-user">Administrador</span>
+            </div>
+            <section id="tab-properties" class="admin-tab">
+                <div class="admin-toolbar">
+                    <p>Cadastre, edite e organize seus imóveis por modalidade.</p><button class="btn btn-dark"
+                        onclick="openPropertyForm()">+ Adicionar imóvel</button>
+                </div>
+                <div class="admin-filters"><button class="filter-chip active"
+                        onclick="adminPropertyFilter('all',this)">Todos</button><button class="filter-chip"
+                        onclick="adminPropertyFilter('venda',this)">À venda</button><button class="filter-chip"
+                        onclick="adminPropertyFilter('aluguel',this)">Para alugar</button></div>
+                <div id="adminProperties" class="admin-property-list"></div>
+                <div id="propertyEditor" class="editor-panel hidden">
+                    <h2 id="editorTitle">Novo imóvel</h2>
+                    <form id="propertyForm" class="editor-grid"><input type="hidden" name="id"><label>Título<input
+                                name="title" required placeholder="Ex.: Casa moderna"></label><label>Modalidade<select
+                                name="type" required>
+                                <option value="venda">Venda</option>
+                                <option value="aluguel">Aluguel</option>
+                            </select></label><label>Preço (R$)<input name="price" required
+                                placeholder="450000 ou 2500"></label><label>Localização<input name="location" required
+                                placeholder="Asa Sul, Brasília - DF"></label><label>Área (m²)<input name="area"
+                                type="number" placeholder="120"></label><label>Quartos<input name="bedrooms"
+                                type="number" placeholder="3"></label><label>Banheiros<input name="bathrooms"
+                                type="number" placeholder="2"></label><label>Vagas<input name="parking" type="number"
+                                placeholder="2"></label><label class="wide">URL da imagem principal<input name="image"
+                                required placeholder="https://..."></label><label class="wide">URLs de outras imagens
+                            (separadas por vírgula)<textarea name="gallery" rows="2"
+                                placeholder="https://imagem1.jpg, https://imagem2.jpg"></textarea></label><label
+                            class="wide">Descrição<textarea name="description" rows="3"></textarea></label>
+                        <div class="wide editor-actions"><button type="button" class="btn btn-ghost"
+                                onclick="closePropertyForm()">Cancelar</button><button class="btn btn-dark">Salvar
+                                imóvel</button></div>
+                    </form>
+                </div>
+            </section>
+            <section id="tab-interests" class="admin-tab hidden">
+                <div class="admin-toolbar">
+                    <p>Veja os contatos recebidos e fale diretamente com cada cliente.</p>
+                </div>
+                <div id="adminInterests"></div>
+            </section>
+            <section id="tab-settings" class="admin-tab hidden">
+                <div class="settings-card">
+                    <h2>Contato do administrador</h2>
+                    <p>Esses dados serão usados nos atalhos de WhatsApp e e-mail do formulário de interesse.</p>
+                    <form id="settingsForm"><label>WhatsApp do administrador (com DDD e código do país)<input
+                                name="whatsapp" placeholder="5561999999999" required></label><label>E-mail do
+                            administrador<input name="email" type="email" placeholder="contato@riquianas.com.br"
+                                required></label><button class="btn btn-dark">Salvar configurações</button></form>
+                    <p class="form-note">As configurações ficam salvas no navegador deste protótipo.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
